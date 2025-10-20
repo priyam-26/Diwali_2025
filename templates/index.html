@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Codewali Diwali — Priyam 🪔</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="center">
+    <div class="scene">
+      <!-- Diya container -->
+      <div id="diyaWrap" class="diya-wrap" role="button" aria-label="Light the diya">
+        <!-- SVG diya (self-contained) -->
+        <svg id="diya" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Base -->
+          <ellipse cx="100" cy="150" rx="70" ry="22" fill="#251a12" />
+          <path d="M40 140 Q100 80 160 140 Z" fill="#432f1f"/>
+          <!-- Flame group -->
+          <g id="flame" transform="translate(100,72)">
+            <path id="flame-main" d="M0 0 C 12 -22 24 -35 0 -60 C -24 -35 -12 -22 0 0 Z" fill="#ffb347" opacity="0.0"/>
+            <path id="flame-core" d="M0 -10 C 6 -20 10 -27 0 -36 C -10 -27 -6 -20 0 -10 Z" fill="#ffd54a" opacity="0.0"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Greeting / typed text (data from Flask) -->
+      <div id="greeting" class="greeting" data-wish="{{ wish }}"></div>
+
+      <!-- small subtitle -->
+      <div class="subtitle">Click the diya to light it ✨</div>
+    </div>
+
+    <footer class="footer">
+      <div>Made with ❤️ and Python • Diwali 2025</div>
+      <div class="quote">“Even the lions quit when a lioness hunts.”</div>
+    </footer>
+  </main>
+
+  <!-- Optional audio element (place audio in static/sounds/diya.mp3) -->
+  <audio id="diyaSound" src="{{ url_for('static', filename='sounds/diya.mp3') }}"></audio>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
